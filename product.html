@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — Maysar Naturals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-active-page="shop">
+  <div id="header-root"></div>
+
+  <main class="container pdp-layout" id="pdp-main">
+    <p style="grid-column:1/-1;text-align:center;padding:80px">Loading product...</p>
+  </main>
+
+  <section class="section" id="related-section" style="display:none">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom:32px">Related products</h2>
+      <div class="products-grid" id="related-grid"></div>
+    </div>
+  </section>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const id = new URLSearchParams(location.search).get("id");
+      const product = getProductById(id);
+      const main = document.getElementById("pdp-main");
+
+      if (!product) {
+        main.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:80px"><a href="shop.html">← Back to shop</a></p>`;
+        return;
+      }
+
+      document.title = `${product.name} — Maysar Naturals`;
+
+      const thumbs = product.images
+        .map(
+          (src, i) =>
+            `<button type="button" class="pdp-thumb${i === 0 ? " active" : ""}" data-src="${src}" aria-label="View image ${i + 1}">
+          <img src="${src}" alt="" width="72" height="72" />
+        </button>`
+        )
+        .join("");
+
+      main.innerHTML = `
+        <div class="reveal">
+          <div class="pdp-gallery-main">
+            <img src="${product.images[0]}" alt="${product.name}" id="pdp-main-img" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=80'" />
+          </div>
+          <div class="pdp-thumbs">${thumbs}</div>
+        </div>
+        <div class="pdp-info reveal">
+          ${product.comingSoon ? '<span class="coming-soon-badge">Coming Soon</span>' : `<span class="product-badge">${product.badge}</span>`}
+          <h1>${product.name}</h1>
+          <p class="pdp-meta">Code ${product.code} · ${product.category} · For ${product.target}</p>
+          <p class="pdp-price">${product.comingSoon ? "—" : formatPrice(product.price)}</p>
+          <p class="pdp-desc">${product.description}</p>
+          ${product.packagingNote ? `<p style="font-size:0.875rem;color:var(--color-muted);margin-bottom:20px"><em>Packaging:</em> ${product.packagingNote}</p>` : ""}
+          ${
+            product.comingSoon
+              ? ""
+              : `<div class="qty-control">
+            <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
+            <input type="number" id="qty-input" value="1" min="1" max="10" aria-label="Quantity" />
+            <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn-forest" id="pdp-add-cart" data-id="${product.id}">Add to Cart</button>`
+          }
+          <a href="shop.html?category=${product.categorySlug}" style="display:inline-block;margin-top:20px;color:var(--color-forest)">← Back to ${product.category}</a>
+        </div>
+      `;
+
+      document.querySelectorAll(".pdp-thumb").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pdp-thumb").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("pdp-main-img").src = btn.dataset.src;
+        });
+      });
+
+      const qtyInput = document.getElementById("qty-input");
+      if (qtyInput) {
+        document.getElementById("qty-minus")?.addEventListener("click", () => {
+          qtyInput.value = Math.max(1, parseInt(qtyInput.value, 10) - 1);
+        });
+        document.getElementById("qty-plus")?.addEventListener("click", () => {
+          qtyInput.value = Math.min(10, parseInt(qtyInput.value, 10) + 1);
+        });
+        document.getElementById("pdp-add-cart")?.addEventListener("click", () => {
+          addToCart(product.id, parseInt(qtyInput.value, 10) || 1);
+        });
+      }
+
+      const related = MAYSAR_DATA.products
+        .filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id && !p.comingSoon)
+        .slice(0, 3);
+      if (related.length) {
+        document.getElementById("related-section").style.display = "block";
+        document.getElementById("related-grid").innerHTML = related.map(renderProductCard).join("");
+      }
+    });
+  </script>
+</body>
+</html>

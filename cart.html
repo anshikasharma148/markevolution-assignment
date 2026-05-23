@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Maysar Naturals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="container" style="padding-bottom:80px">
+    <div class="page-hero-small">
+      <h1>Your Cart</h1>
+    </div>
+    <div id="cart-content"></div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    function renderCartPage() {
+      const cart = getCart();
+      const el = document.getElementById("cart-content");
+
+      if (!cart.length) {
+        el.innerHTML = `
+          <div class="cart-empty reveal visible">
+            <p style="font-size:1.125rem;margin-bottom:24px;color:var(--color-muted)">Your cart is empty.</p>
+            <a href="shop.html" class="btn btn-primary">Continue shopping</a>
+          </div>`;
+        if (window.observeReveals) window.observeReveals(el);
+        return;
+      }
+
+      const rows = cart
+        .map(
+          (item) => `
+        <tr data-id="${item.id}">
+          <td><img class="cart-item-img" src="${item.image}" alt="${item.name}" /></td>
+          <td><a href="product.html?id=${item.id}"><strong>${item.name}</strong></a></td>
+          <td>${formatPrice(item.price)}</td>
+          <td>
+            <div class="qty-control" style="margin:0">
+              <button type="button" class="cart-qty-minus" data-id="${item.id}">−</button>
+              <span style="min-width:24px;text-align:center">${item.qty}</span>
+              <button type="button" class="cart-qty-plus" data-id="${item.id}">+</button>
+            </div>
+          </td>
+          <td>${formatPrice(item.price * item.qty)}</td>
+          <td><button type="button" class="cart-remove" data-id="${item.id}" style="color:var(--color-muted);font-size:0.875rem">Remove</button></td>
+        </tr>`
+        )
+        .join("");
+
+      el.innerHTML = `
+        <div class="cart-page-layout reveal visible">
+          <div style="overflow-x:auto">
+            <table class="cart-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Qty</th>
+                  <th>Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          <div class="cart-summary">
+            <div class="row"><span>Subtotal</span><span>${formatPrice(getCartTotal())}</span></div>
+            <div class="row"><span>Shipping</span><span>Calculated at checkout</span></div>
+            <div class="row total"><span>Total</span><span>${formatPrice(getCartTotal())}</span></div>
+            <a href="checkout.html" class="btn btn-primary" style="width:100%;margin-top:24px;justify-content:center">Proceed to checkout</a>
+          </div>
+        </div>`;
+
+      el.querySelectorAll(".cart-qty-minus").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = cart.find((i) => i.id === btn.dataset.id);
+          updateCartQty(btn.dataset.id, item.qty - 1);
+          renderCartPage();
+        });
+      });
+      el.querySelectorAll(".cart-qty-plus").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = cart.find((i) => i.id === btn.dataset.id);
+          updateCartQty(btn.dataset.id, item.qty + 1);
+          renderCartPage();
+        });
+      });
+      el.querySelectorAll(".cart-remove").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          removeFromCart(btn.dataset.id);
+          renderCartPage();
+        });
+      });
+
+      if (window.observeReveals) window.observeReveals(el);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCartPage();
+    });
+  </script>
+</body>
+</html>

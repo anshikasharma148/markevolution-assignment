@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop Ayurvedic products at Maysar Naturals — oils, capsules, Shilajit, gut health and more." />
+  <title>Shop — Maysar Naturals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-active-page="shop">
+  <div id="header-root"></div>
+
+  <main class="container shop-layout">
+    <aside class="shop-filters reveal">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <strong style="display:block;margin-bottom:8px;font-size:0.875rem">Category</strong>
+        <label><input type="checkbox" data-filter-category value="pain-oil" /> Pain Oil</label>
+        <label><input type="checkbox" data-filter-category value="ashwagandha" /> Ashwagandha</label>
+        <label><input type="checkbox" data-filter-category value="liver-detox" /> Liver Detox</label>
+        <label><input type="checkbox" data-filter-category value="multi-vitamin" /> Multi-vitamin</label>
+        <label><input type="checkbox" data-filter-category value="massage-oil" /> Massage Oil</label>
+        <label><input type="checkbox" data-filter-category value="shilajit" /> Shilajit</label>
+        <label><input type="checkbox" data-filter-category value="gut-health" /> Gut Health</label>
+      </div>
+      <div class="filter-group">
+        <strong style="display:block;margin-bottom:8px;font-size:0.875rem">Shop by concern</strong>
+        <label><input type="checkbox" data-filter-concern value="Old Age" /> Old Age</label>
+        <label><input type="checkbox" data-filter-concern value="Active Lifestyle" /> Active Lifestyle</label>
+        <label><input type="checkbox" data-filter-concern value="Muscle Recovery" /> Muscle Recovery</label>
+        <label><input type="checkbox" data-filter-concern value="Aware Males" /> Aware Males</label>
+        <label><input type="checkbox" data-filter-concern value="Repeat Customer" /> Repeat Customer</label>
+        <label><input type="checkbox" data-filter-concern value="General Wellness" /> General Wellness</label>
+      </div>
+    </aside>
+
+    <div>
+      <div class="page-hero-small" style="padding-top:0;text-align:left">
+        <h1 class="section-title">Shop all products</h1>
+        <p id="product-count" style="color:var(--color-muted);margin-top:8px">Loading...</p>
+      </div>
+      <div class="shop-toolbar">
+        <label>
+          Sort by
+          <select id="sort-select" style="margin-left:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--color-beige)">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="new">Newest</option>
+          </select>
+        </label>
+      </div>
+      <div class="products-grid reveal" id="products-grid"></div>
+
+      <section style="margin-top:48px;padding:32px;background:var(--color-beige);border-radius:var(--radius-lg)">
+        <h3 class="serif" style="font-family:var(--font-serif);font-size:1.25rem;margin-bottom:8px">Coming soon</h3>
+        <p style="color:var(--color-muted);margin-bottom:16px">Men's fertility support — category launching soon.</p>
+        <article class="product-card" style="max-width:320px" id="coming-soon-card"></article>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const coming = MAYSAR_DATA.products.find((p) => p.comingSoon);
+      if (coming) document.getElementById("coming-soon-card").innerHTML = renderProductCard(coming);
+    });
+  </script>
+</body>
+</html>

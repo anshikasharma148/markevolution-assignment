@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Maysar Naturals — Premium Ayurvedic wellness. Pain relief oils, Ashwagandha, Shilajit, gut health and more." />
+  <title>Maysar Naturals — Ayurvedic Wellness E-commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-hero-overlay="true" data-active-page="">
+  <div id="header-root"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <img
+          src="https://images.unsplash.com/photo-1556911220-b748ef122c27?w=1920&q=80"
+          alt="Ayurvedic wellness kitchen"
+          id="hero-parallax-img"
+          loading="eager"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1920&q=80'"
+        />
+      </div>
+      <div class="container hero-content">
+        <div class="hero-layout hero-animate">
+          <div class="hero-text">
+            <h1 class="hero-headline" id="hero-headline"></h1>
+            <p class="hero-subtext" id="hero-subtext"></p>
+            <a href="shop.html" class="btn btn-hero-shop" id="hero-cta">
+              <span>Shop now</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+          <aside class="hero-stat-card" aria-label="Brand values">
+            <div class="hero-stat-header">
+              <span class="hero-stat-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 22V12M14 12c-2.5 0-4.5-2-4.5-4.5S11.5 3 14 3s4.5 2 4.5 4.5S16.5 12 14 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M10 25h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <ellipse cx="14" cy="25" rx="6" ry="2" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </span>
+              <p class="hero-stat-tagline" id="hero-stat-tagline"></p>
+            </div>
+            <div class="hero-stat-value" id="stat-counter" data-target="96">0%</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section class="section section-bestsellers" id="bestsellers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Ayurvedic Essentials · Planet-friendly</p>
+            <h2 class="section-title-mixed"><span class="title-sans">Bestselling</span> <span class="sparkle" aria-hidden="true">✦</span> <span class="title-serif-italic">Products</span></h2>
+          </div>
+          <a href="shop.html" class="section-link">More products →</a>
+        </div>
+        <div class="carousel-wrap reveal" id="bestsellers-carousel">
+          <button type="button" class="carousel-nav prev" aria-label="Previous products">‹</button>
+          <div class="carousel-track" id="bestsellers-track"></div>
+          <button type="button" class="carousel-nav next" aria-label="Next products">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner strip -->
+    <section class="section-sm section-banner">
+      <div class="container">
+        <div class="banner-strip reveal" id="banner-strip">
+          <img
+            class="banner-strip-img"
+            src="https://images.unsplash.com/photo-1544167936-957cb7637040?w=1400&q=80"
+            alt=""
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1400&q=80'"
+          />
+          <div class="banner-strip-overlay">
+            <p>We craft <span class="serif-italic">Ayurvedic remedies</span> you can trust for years to come — through everyday rituals and <span class="serif-italic">evolving lifestyles</span>. Each formula is thoughtfully made with pure herbal ingredients.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value pills -->
+    <section class="section section-values reveal" id="values">
+      <div class="container">
+        <div class="value-pills">
+          <div class="value-pill value-pill--side">
+            <div class="value-pill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22c-4-4-8-7-8-12a8 8 0 0 1 16 0c0 5-4 8-8 12Z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            </div>
+            <div class="value-pill-text">
+              <span class="value-pill-title">Natural</span>
+              <span class="value-pill-sub">Finish</span>
+            </div>
+          </div>
+          <div class="value-pill value-pill--center">
+            <div class="value-pill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9"/><path d="M12 3c-2.5 2.5-4 5.5-4 9s1.5 6.5 4 9"/></svg>
+            </div>
+            <div class="value-pill-text">
+              <span class="value-pill-title">Eco</span>
+              <span class="value-pill-sub">Innovation</span>
+            </div>
+          </div>
+          <div class="value-pill value-pill--side">
+            <div class="value-pill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s-7-4-7-10a7 7 0 0 1 14 0c0 4-2 7-4 9"/><path d="M12 12v-2"/><path d="M10 14h4"/></svg>
+            </div>
+            <div class="value-pill-text">
+              <span class="value-pill-title">Sustainable</span>
+              <span class="value-pill-sub">Materials</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category carousel -->
+    <section class="section section-categories reveal">
+      <div class="container">
+        <header class="categories-heading">
+          <p class="categories-heading-line1">Explore our thoughtful and</p>
+          <h2 class="categories-heading-line2">
+            planet-first <span class="categories-sparkle" aria-hidden="true">✦</span>
+            <em class="categories-title-italic">Categories</em>
+          </h2>
+        </header>
+        <div class="carousel-wrap category-carousel-wrap" id="category-carousel">
+          <button type="button" class="carousel-nav prev" aria-label="Previous categories">‹</button>
+          <div class="carousel-track category-carousel-track" id="category-carousel-track"></div>
+          <button type="button" class="carousel-nav next" aria-label="Next categories">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best sellers & New Arrival -->
+    <section class="section section-promo reveal">
+      <div class="container">
+        <div class="promo-rows">
+          <article class="promo-row">
+            <div class="promo-row-text">
+              <h3 class="promo-row-title">Best <em class="promo-title-italic">sellers</em></h3>
+              <p class="promo-row-desc">Ananda Tailam premium massage oil rests among fresh herbs on a warm wooden surface — a perfect blend of Ayurvedic tradition and nature for mindful muscle recovery.</p>
+              <a href="product.html?id=ananda-tailam" class="btn btn-promo-shop">Shop now →</a>
+            </div>
+            <div class="promo-row-media">
+              <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=900&q=80" alt="Ananda Tailam massage oil" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608248543809-9ca9a4e84e45?w=900&q=80'" />
+            </div>
+          </article>
+          <article class="promo-row promo-row--reverse">
+            <div class="promo-row-media">
+              <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900&q=80" alt="Triphala Amrut gut health" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=80'" />
+            </div>
+            <div class="promo-row-text">
+              <h3 class="promo-row-title">New <em class="promo-title-italic">Arrival</em></h3>
+              <p class="promo-row-desc">Triphala Amrut showcases a vibrant blend of traditional herbs and natural fiber — a celebration of gut wellness and planet-friendly Ayurvedic kitchen practices.</p>
+              <a href="product.html?id=triphala-amrut" class="btn btn-promo-shop">Shop now →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section section-gallery reveal" id="gallery">
+      <div class="container">
+        <div class="gallery-header">
+          <h2 class="gallery-heading">
+            <span class="gallery-heading-main">Thoughtful, wellness-enriching ideas and inspiration</span>
+            <span class="gallery-heading-end">
+              <span class="gallery-sparkle" aria-hidden="true">✧</span>
+              <em class="gallery-title-italic">Gallery</em>
+            </span>
+          </h2>
+          <div class="gallery-nav">
+            <button type="button" class="gallery-nav-btn prev" id="gallery-prev" aria-label="Previous gallery images">‹</button>
+            <button type="button" class="gallery-nav-btn next" id="gallery-next" aria-label="Next gallery images">›</button>
+          </div>
+        </div>
+        <div class="gallery-scroll" id="gallery-strip"></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section-reviews reveal">
+      <div class="container">
+        <div class="reviews-wrap">
+          <div class="reviews-header">
+            <div class="reviews-rating">
+              <span class="reviews-score">4.9</span>
+              <span class="reviews-outof">/5</span>
+            </div>
+            <p class="reviews-summary">
+              More than <strong>25,000</strong> / <strong>5-Star</strong> Reviews for Our Award-Winning Ayurvedic Products.
+            </p>
+          </div>
+          <div class="reviews-carousel">
+            <div class="reviews-track" id="testimonials-track"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission / commitment -->
+    <section class="footer-mission reveal" aria-labelledby="mission-heading">
+      <div class="container footer-mission-inner">
+        <div class="mission-gallery" role="group" aria-label="Maysar Naturals wellness imagery">
+          <figure class="mission-gallery__side mission-gallery__side--left">
+            <img
+              src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=480&q=80"
+              alt="Ayurvedic oils and botanical ingredients"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=480&q=80'"
+            />
+          </figure>
+          <figure class="mission-gallery__center">
+            <img
+              src="https://images.unsplash.com/photo-1544167936-957cb7637040?w=960&q=80"
+              alt="Herbal wellness preparation"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=960&q=80'"
+            />
+          </figure>
+          <figure class="mission-gallery__side mission-gallery__side--right">
+            <img
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=480&q=80"
+              alt="Fresh herbs and natural ingredients"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=480&q=80'"
+            />
+          </figure>
+        </div>
+        <p class="mission-copy" id="mission-heading">
+          Discover our commitment to
+          <span class="mission-inline-icon" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=120&q=80" alt="" loading="lazy" />
+          </span>
+          <em class="mission-highlight">sustainable</em>
+          sourcing, low-impact production, and
+          <em class="mission-highlight">ethical sourcing</em>
+          partnerships — all crafted to support a healthier body and a
+          <span class="mission-inline-icon" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=120&q=80" alt="" loading="lazy" />
+          </span>
+          <em class="mission-highlight">balanced life</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Newsletter + promo strip -->
+    <section class="section-newsletter reveal" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter-banner">
+          <figure class="newsletter-photo newsletter-photo--tl">
+            <img id="newsletter-img-tl" src="" alt="" loading="lazy" />
+          </figure>
+          <figure class="newsletter-photo newsletter-photo--bl">
+            <img id="newsletter-img-bl" src="" alt="" loading="lazy" />
+          </figure>
+          <figure class="newsletter-photo newsletter-photo--tr">
+            <img id="newsletter-img-tr" src="" alt="" loading="lazy" />
+          </figure>
+          <figure class="newsletter-photo newsletter-photo--br">
+            <img id="newsletter-img-br" src="" alt="" loading="lazy" />
+          </figure>
+          <div class="newsletter-center">
+            <p class="newsletter-eyebrow" id="newsletter-eyebrow"></p>
+            <h2 class="newsletter-title" id="newsletter-title"></h2>
+            <form class="newsletter-form" id="newsletter-form" novalidate>
+              <label class="visually-hidden" for="newsletter-email">Email address</label>
+              <input type="email" id="newsletter-email" name="email" autocomplete="email" required />
+              <button type="submit" class="newsletter-submit" id="newsletter-submit"></button>
+            </form>
+            <p class="newsletter-note" id="newsletter-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-promo-strip reveal" aria-labelledby="promo-strip-heading">
+      <div class="container promo-strip">
+        <div class="promo-strip-main">
+          <p class="promo-strip-text" id="promo-strip-text"></p>
+          <a class="btn btn-outline-pill" id="promo-strip-cta" href="signup.html">
+            <span>Join Us Now</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H5M12 2V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <nav class="promo-strip-nav" id="promo-strip-nav" aria-label="Shop by category"></nav>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hero = MAYSAR_DATA.hero;
+      if (hero) {
+        const heroImg = document.getElementById("hero-parallax-img");
+        if (heroImg) {
+          heroImg.src = hero.image;
+          heroImg.onerror = function () {
+            this.onerror = null;
+            this.src = hero.imageFallback || MAYSAR_DATA.heroImage;
+          };
+        }
+        const headline = document.getElementById("hero-headline");
+        if (headline) {
+          headline.innerHTML = `<span class="hero-headline-regular">${hero.headlineBefore}</span> <em class="hero-headline-accent">${hero.headlineAccent}</em> <span class="hero-headline-regular">${hero.headlineAfter}</span>`;
+        }
+        const sub = document.getElementById("hero-subtext");
+        if (sub) sub.textContent = hero.subtext;
+        const cta = document.getElementById("hero-cta");
+        if (cta) cta.querySelector("span").textContent = hero.cta;
+        const tagline = document.getElementById("hero-stat-tagline");
+        if (tagline) tagline.textContent = hero.statTagline;
+        const counter = document.getElementById("stat-counter");
+        if (counter) counter.dataset.target = String(hero.statTarget || 96);
+      }
+
+      const bestsellers = MAYSAR_DATA.products.filter((p) => !p.comingSoon);
+      document.getElementById("bestsellers-track").innerHTML = bestsellers.map(renderProductCard).join("");
+
+      document.getElementById("category-carousel-track").innerHTML = MAYSAR_DATA.categories
+        .map(
+          (c) => `
+        <a href="shop.html?category=${c.slug}" class="category-carousel-card">
+          <img src="${c.image}" alt="${c.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80'" />
+          <div class="category-card-overlay">
+            <span class="category-card-explore">Explore</span>
+            <span class="category-card-name">${c.exploreName}</span>
+            <span class="category-card-btn">Shop →</span>
+          </div>
+        </a>`
+        )
+        .join("");
+
+      const fallbackImg = "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80";
+      document.getElementById("gallery-strip").innerHTML = MAYSAR_DATA.galleryItems
+        .map(
+          (item) => `
+        <figure class="gallery-item${item.tall ? " gallery-item--tall" : ""}${item.hang ? " gallery-item--hang" : ""}">
+          <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg}'" />
+          <figcaption class="gallery-item-caption">${item.title}</figcaption>
+        </figure>`
+        )
+        .join("");
+
+      initGalleryScroll();
+
+      document.getElementById("testimonials-track").innerHTML = MAYSAR_DATA.testimonials
+        .map(
+          (t, i) => `
+        <article class="testimonial-card" data-real-index="${i}">
+          <span class="testimonial-quote-icon" aria-hidden="true">&ldquo;</span>
+          <p class="testimonial-text">${t.quote}</p>
+          <footer class="testimonial-author">
+            <span class="testimonial-name">${t.firstName} <em class="testimonial-last">${t.lastName}</em></span>
+            <span class="testimonial-role">${t.role}</span>
+          </footer>
+        </article>`
+        )
+        .join("");
+
+      initReviewsCarousel();
+      initNewsletterSection();
+      updateCartBadge();
+    });
+
+    function initNewsletterSection() {
+      const n = MAYSAR_DATA.newsletterSection;
+      if (!n) return;
+
+      const imgMap = [
+        ["newsletter-img-tl", n.images.topLeft, "Ayurvedic oils"],
+        ["newsletter-img-bl", n.images.bottomLeft, "Herbal capsules"],
+        ["newsletter-img-tr", n.images.topRight, "Fresh herbs"],
+        ["newsletter-img-br", n.images.bottomRight, "Wellness lifestyle"]
+      ];
+      imgMap.forEach(([id, src, alt]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.src = src;
+          el.alt = alt;
+        }
+      });
+
+      const eyebrow = document.getElementById("newsletter-eyebrow");
+      const title = document.getElementById("newsletter-title");
+      const note = document.getElementById("newsletter-note");
+      const email = document.getElementById("newsletter-email");
+      const submit = document.getElementById("newsletter-submit");
+      if (eyebrow) eyebrow.textContent = n.eyebrow;
+      if (title) title.textContent = n.title;
+      if (note) note.textContent = n.note;
+      if (email) email.placeholder = n.placeholder;
+      if (submit) submit.textContent = n.button;
+
+      const p = n.promo;
+      const promoText = document.getElementById("promo-strip-text");
+      const promoCta = document.getElementById("promo-strip-cta");
+      const promoNav = document.getElementById("promo-strip-nav");
+      if (promoText) {
+        promoText.innerHTML = `${p.lead} <span class="promo-strip-spark" aria-hidden="true">✦</span> <em class="promo-strip-highlight">${p.highlight}</em>`;
+        promoText.id = "promo-strip-heading";
+      }
+      if (promoCta) {
+        promoCta.href = p.ctaHref;
+        promoCta.querySelector("span").textContent = p.cta;
+      }
+      if (promoNav) {
+        promoNav.innerHTML = p.links
+          .map((link) => `<a href="${link.href}" class="promo-strip-link">${link.label}</a>`)
+          .join("");
+      }
+
+      const form = document.getElementById("newsletter-form");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("newsletter-email");
+          if (!input || !input.value.trim()) {
+            showToast("Please enter your email address.");
+            return;
+          }
+          showToast("Thanks for subscribing! Your 10% off code is on its way.");
+          input.value = "";
+        });
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Maysar Naturals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div id="header-root"></div>
+
+  <main class="container checkout-grid" style="padding-top:calc(var(--header-height) + 48px)">
+    <div class="reveal">
+      <h1 class="section-title" style="margin-bottom:32px">Checkout</h1>
+      <form id="checkout-form" data-api="checkout">
+        <h2 style="font-family:var(--font-serif);font-size:1.25rem;margin-bottom:20px;color:var(--color-olive)">Shipping details</h2>
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required placeholder="+91" />
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" required placeholder="Street, city, PIN"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="state">State</label>
+          <select id="state" name="state" required>
+            <option value="">Select state</option>
+            <option>Delhi</option>
+            <option>Maharashtra</option>
+            <option>Karnataka</option>
+            <option>Tamil Nadu</option>
+            <option>Uttar Pradesh</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <div class="cart-summary reveal">
+      <h3 style="font-family:var(--font-serif);margin-bottom:20px">Order summary</h3>
+      <div id="checkout-items"></div>
+      <div class="row total" style="margin-top:16px"><span>Total</span><span id="checkout-total">₹0</span></div>
+      <button type="button" class="btn btn-primary" style="width:100%;margin-top:24px" disabled data-payment="razorpay">
+        Pay with Razorpay
+      </button>
+      <p class="phase2-note">Payment gateway integration — Phase 2. UI preview only.</p>
+      <a href="cart.html" style="display:block;margin-top:16px;font-size:0.875rem;color:var(--color-forest)">← Back to cart</a>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cart = getCart();
+      const itemsEl = document.getElementById("checkout-items");
+      const totalEl = document.getElementById("checkout-total");
+
+      if (!cart.length) {
+        itemsEl.innerHTML = "<p>Cart is empty. <a href='shop.html'>Shop now</a></p>";
+        return;
+      }
+
+      itemsEl.innerHTML = cart
+        .map((i) => `<div class="row"><span>${i.name} × ${i.qty}</span><span>${formatPrice(i.price * i.qty)}</span></div>`)
+        .join("");
+      totalEl.textContent = formatPrice(getCartTotal());
+    });
+  </script>
+</body>
+</html>

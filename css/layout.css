@@ -1,0 +1,141 @@
+.section {
+  padding: 80px 0;
+}
+
+/* First content block after hero — solid surface, no overlap with hero image */
+.section-bestsellers {
+  position: relative;
+  z-index: 2;
+  background: var(--color-cream);
+  scroll-margin-top: calc(var(--header-height) + 20px);
+  padding-top: 88px;
+  padding-bottom: 24px;
+  box-shadow: 0 -24px 48px rgba(249, 248, 243, 0.85);
+}
+
+.section-bestsellers .section-header {
+  background: var(--color-cream);
+  position: relative;
+  z-index: 1;
+}
+
+.section-sm {
+  padding: 48px 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: #9a9a94;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  line-height: 1.2;
+}
+
+.section-title-mixed {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: var(--color-charcoal);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-title-mixed .title-sans {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.section-title-mixed .title-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.section-title-mixed .sparkle {
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+.section-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-forest);
+  white-space: nowrap;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.section-link:hover {
+  color: var(--color-gold);
+  transform: translateX(4px);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-bestsellers {
+    padding-bottom: 16px;
+  }
+
+  .section-banner {
+    padding: 16px 0;
+  }
+
+  .section-banner + .section {
+    padding-top: 40px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}

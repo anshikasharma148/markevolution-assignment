@@ -1,0 +1,37 @@
+:root {
+  --color-black: #000000;
+  --color-gold: #C5A059;
+  --color-gold-light: #D4B87A;
+  --color-olive: #3B4D2B;
+  --color-forest: #1D4D3F;
+  --color-cream: #F9F8F3;
+  --color-beige: #EDE9E0;
+  --color-card: #E8E4DC;
+  --color-charcoal: #1A1A1A;
+  --color-muted: #6B6B63;
+  --color-white: #FFFFFF;
+  --color-cta-bg: #FFF9E5;
+  --color-hero-accent: #D8E8A8;
+  --color-overlay: rgba(26, 46, 26, 0.55);
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", "Inter", system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-banner: 28px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+  --shadow-card-hover: 0 12px 32px rgba(29, 77, 63, 0.15);
+
+  --container-max: 1320px;
+  --header-height: 96px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.2s ease;
+}
